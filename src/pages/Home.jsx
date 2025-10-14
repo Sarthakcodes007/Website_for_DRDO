@@ -54,7 +54,7 @@ const Home = () => {
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-drdo-navy/5 via-transparent to-drdo-orange/5"></div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-18">
           {/* Main Heading */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -62,26 +62,74 @@ const Home = () => {
             transition={{ duration: 0.8 }}
             className="mb-8"
           >
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900">
               <span className="text-drdo-navy">Technology Intelligence</span>
               <br />
               <span className="text-drdo-orange">&</span>
               <span className="text-drdo-navy"> Forecasting Platform</span>
             </h1>
             
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed"
-            >
-              Empowering India's Technological Sovereignty through Advanced Analytics, 
-              Strategic Forecasting, and Indigenous Innovation Intelligence
-            </motion.p>
+           <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed mb-8 mt-8"
+              >
+                Empowering India's Technological Sovereignty through Advanced Analytics, 
+                Strategic Forecasting, and Indigenous Innovation Intelligence
+              </motion.p>
+
+              {/* 🔹 Added Buttons Section */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                className="flex flex-wrap justify-center gap-4 mb-8"
+              >
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-drdo-orange hover:bg-drdo-orange/90 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 shadow-lg"
+                  onClick={() =>
+                    document
+                      .getElementById('capabilities-section')
+                      ?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                >
+                  Explore Capabilities
+                </motion.button>
+
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-drdo-orange hover:bg-drdo-orange/90 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 shadow-lg"
+                  onClick={() => {
+                    const section = document.getElementById('featured-technologies')
+                    if (section) {
+                      const yOffset = -100 // adjust this depending on navbar height
+                      const y = section.getBoundingClientRect().top + window.pageYOffset + yOffset
+                      window.scrollTo({ top: y, behavior: 'smooth' })
+                    }
+                  }}
+                >
+                  Featured Technologies
+                </motion.button>
+
+              </motion.div>
+              <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-drdo-navy hover:bg-drdo-navy/90 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 shadow-lg"
+                  onClick={() => navigate("/Login")}
+                >
+                  
+                  Access Portal
+                </motion.button>
+
           </motion.div>
 
           {/* Search Section */}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -92,10 +140,10 @@ const Home = () => {
                 onSearch={handleSearch}
                 placeholder="Search for technologies (e.g., Ultra-Wideband Radar, Quantum Computing)"
                 className="shadow-2xl"
-              />
+              /> */}
               
               {/* Quick Search Suggestions */}
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
+              {/* <div className="mt-6 flex flex-wrap justify-center gap-3">
                 {featuredTechnologies.map((tech, index) => (
                   <motion.button
                     key={index}
@@ -112,14 +160,51 @@ const Home = () => {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </motion.div> */}
 
-          {/* Key Features */}
+
+          {/* Scroll Indicator */}
+          <motion.div
+            id="capabilities-section"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 1.5 }}
+            className="flex flex-col items-center"
+          >
+            <p className="text-sm text-gray-500 mb-2">Explore Platform Capabilities</p>
+            <motion.div
+              animate={{ y: [0, 10, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              className="p-2 rounded-full border border-gray-300"
+            >
+              <ChevronDown className="h-5 w-5 text-gray-400" />
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Platform Overview Section */}
+      <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+              Platform <span className="text-drdo-orange">Capabilities</span>
+            </h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Comprehensive technology intelligence platform designed for strategic decision-making 
+              in defense and emerging technologies
+            </p>
+          </motion.div>
+      {/* Key Features */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
-            className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16"
+            className="grid grid-cols-1 md:grid-cols-4 gap-6"
           >
             {[
               { icon: Shield, title: 'Strategic Analysis', desc: 'Comprehensive technology assessment' },
@@ -142,46 +227,27 @@ const Home = () => {
               </motion.div>
             ))}
           </motion.div>
-
-          {/* Scroll Indicator */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.5 }}
-            className="flex flex-col items-center"
-          >
-            <p className="text-sm text-gray-500 mb-2">Explore Platform Capabilities</p>
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="p-2 rounded-full border border-gray-300"
-            >
-              <ChevronDown className="h-5 w-5 text-gray-400" />
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Platform Overview Section */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      {/* Statistics Section Heading */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              Platform <span className="text-drdo-orange">Capabilities</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+              Platform <span className="text-drdo-orange">Statistics</span>
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Comprehensive technology intelligence platform designed for strategic decision-making 
-              in defense and emerging technologies
+              Key performance indicators highlighting the scale of technological intelligence data
             </p>
           </motion.div>
 
           {/* Key Metrics */}
+          
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
             {keyMetrics.map((metric, index) => (
               <motion.div
@@ -204,6 +270,7 @@ const Home = () => {
 
           {/* Featured Technologies */}
           <motion.div
+            id="featured-technologies"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
